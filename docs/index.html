@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLingo · 精读英文论文，学习学科语言</title>
+<style>
+  :root {
+    --bg: #f7f4ed; --panel: #fffdf8; --ink: #23211d; --ink2: #57524a;
+    --muted: #8b8378; --line: #e5dece; --accent: #0e6f63;
+    --serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.75; }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 24px 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header .wrap { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff;
+          display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 18px; }
+  header b { font-family: var(--serif); font-size: 17px; }
+  header nav { margin-left: auto; display: flex; gap: 18px; font-size: 13px; }
+  header nav a { text-decoration: none; color: var(--ink2); }
+  header nav a:hover { color: var(--accent); }
+
+  .hero { padding: 64px 0 40px; }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--serif); font-size: 40px; line-height: 1.25; margin: 14px 0 18px; font-weight: 650; }
+  .lede { font-size: 16px; color: var(--ink2); max-width: 700px; margin: 0 0 10px; }
+  .lede + .lede { margin-top: 8px; }
+  .cta { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-size: 13.5px;
+         border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  section { padding: 32px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 22px; margin: 0 0 14px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 12.5px; margin: -6px 0 18px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 11.5px; }
+  td:first-child { white-space: nowrap; font-weight: 600; width: 90px; }
+
+  pre { background: #23211d; color: #f1ede4; padding: 13px 15px; border-radius: 9px; overflow: auto; font-size: 12.5px; }
+  code { font-family: "SF Mono", Consolas, monospace; }
+  .shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; margin-top: 16px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 720px) {
+    h1 { font-size: 30px; }
+    header nav { display: none; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">P</div>
+    <b>PaperLingo</b>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#research">研究用途</a>
+      <a href="#method">方法</a>
+      <a href="https://github.com/ZhaoYingnan98/paperlingo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Local-first · No API keys</div>
+    <h1>精读英文论文，<br>同时学习这个学科的语言。</h1>
+    <p class="lede">
+      PaperLingo 把一篇论文拆成五类可学习的语言对象：词汇、词伙、句型、篇章结构、写作风格，并保留每一条目的原文出处。
+    </p>
+    <p class="lede">
+      面向需要以英文阅读和写作的研究者。对跨学科研究者尤其有用：进入一个新领域时，术语、搭配和论证惯例往往比语法更构成障碍。
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/ZhaoYingnan98/paperlingo">查看源码</a>
+      <a class="btn" href="#research">研究用途</a>
+    </div>
+    <img class="shot" src="./screenshot-reading.png" alt="阅读界面">
+  </div>
+
+  <section id="features">
+    <h2>功能</h2>
+    <table>
+      <tr><td>词汇</td><td>按通用频率、学科相关性与出现次数排序；附 CMU 美式音标、中文释义、考试标签与原文例句</td></tr>
+      <tr><td>词伙</td><td>n-gram 语块、动词+介词、形容词+名词三类，均回链原文</td></tr>
+      <tr><td>句型</td><td>45 个学术句型框架，逐句匹配，标注修辞功能并给出可替换骨架</td></tr>
+      <tr><td>结构</td><td>章节树与段落修辞功能：背景、缺口、目的、方法、结果、解释、局限、意义</td></tr>
+      <tr><td>风格</td><td>句长、名词化、被动、模糊限制、引用密度；输出可直接复用的风格提示词</td></tr>
+      <tr><td>生词本</td><td>收藏与已掌握跨文献汇总，支持搜索、朗读与 CSV 导出</td></tr>
+      <tr><td>导出</td><td>Anki CSV、Markdown 精读笔记、风格提示词</td></tr>
+    </table>
+  </section>
+
+  <section id="research">
+    <h2>研究用途</h2>
+    <p class="sub">同一套解析管线可批量处理论文语料，输出章节级数据集。</p>
+    <pre><code>python research/batch.py papers/ --out research/out/corpus.csv
+python research/batch.py papers/ --sections --out research/out/corpus.csv</code></pre>
+    <table>
+      <tr><th>字段</th><th>含义</th></tr>
+      <tr><td>moves</td><td>修辞动作分布：背景、缺口、目的、方法、结果、解释、局限、意义</td></tr>
+      <tr><td>nominalization</td><td>名词化密度（-tion / -ment / -ity）</td></tr>
+      <tr><td>hedges / boosters</td><td>认识论立场：克制与断言的比例</td></tr>
+      <tr><td>citations</td><td>每千词引用密度</td></tr>
+      <tr><td>claim</td><td>章节级主题句与论据类型</td></tr>
+    </table>
+    <p class="note">
+      修辞动作由线索词与章节位置启发式判定，适合描述性分析；作为正式测量前，应先用人工编码样本做效度检验。
+    </p>
+    <img class="shot" src="./screenshot-structure.png" alt="章节结构">
+  </section>
+
+  <section id="method">
+    <h2>方法</h2>
+    <table>
+      <tr><td>抽取</td><td>pypdf 读取内容流，按坐标重建行、段落与标题</td></tr>
+      <tr><td>分句</td><td>处理 <code>e.g.</code>、<code>et al.</code> 与引用年份</td></tr>
+      <tr><td>词汇</td><td>词频、通用频率表、考试标签与学术动词加权</td></tr>
+      <tr><td>搭配</td><td>n-gram 语块、动词+介词、形容词+名词</td></tr>
+      <tr><td>句型</td><td>学术句型框架逐句匹配</td></tr>
+      <tr><td>结构</td><td>章节先验与线索词结合，判断段落修辞功能</td></tr>
+      <tr><td>风格</td><td>统计风格指标，生成仿写提示词</td></tr>
+    </table>
+  </section>
+
+  <section id="cite">
+    <h2>引用</h2>
+    <p class="sub">仓库包含 <code>CITATION.cff</code>；打 release 后可在 Zenodo 获得 DOI。</p>
+    <pre><code>@software{paperlingo2026,
+  title   = {PaperLingo: a text-as-data pipeline for academic discourse},
+  author  = {Zhao, Yingnan},
+  year    = {2026},
+  url     = {https://github.com/ZhaoYingnan98/paperlingo},
+  license = {MIT}
+}</code></pre>
+  </section>
+
+  <footer>
+    MIT License · 第三方组件与数据来源见 THIRD_PARTY_NOTICES.md ·
+    PDF 不上传，不调用外部 API。
+  </footer>
+
+</div>
+</body>
+</html>

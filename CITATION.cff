@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use PaperLingo in academic work, please cite it as below."
+title: "PaperLingo: a text-as-data pipeline for academic discourse"
+abstract: >-
+  PaperLingo parses academic PDFs into sections, rhetorical moves, lexical and
+  stylistic features, and exports either a study pack (vocabulary, chunks,
+  sentence frames, Anki cards) or a section-level dataset for corpus research in
+  computational social science and applied linguistics.
+type: software
+authors:
+  - family-names: "Zhao"
+    given-names: "Yingnan"
+version: 1.0.0
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/ZhaoYingnan98/paperlingo"
+url: "https://github.com/ZhaoYingnan98/paperlingo"
+keywords:
+  - text-as-data
+  - academic discourse
+  - rhetorical moves
+  - computational social science
+  - science of science
+  - corpus linguistics
+  - PDF parsing
+  - open source

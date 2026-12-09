@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLingo · 论文精读台</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">P</span>
+    <span class="brand-text">PaperLingo<small>论文精读台</small></span>
+  </div>
+  <div class="doc-title" id="docTitle">把论文变成你的英语教材</div>
+  <div class="actions">
+    <button class="btn ghost" id="btnUpload" title="导入 PDF">＋ 导入 PDF</button>
+    <button class="btn icon" id="btnWords" title="我的生词本">📚</button>
+    <button class="btn icon" id="btnTheme" title="切换深色模式">◐</button>
+    <button class="btn icon" id="btnSettings" title="设置">⚙</button>
+    <button class="btn icon" id="btnHelp" title="使用说明">?</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="side-block">
+      <div class="side-head">文献库 <span id="libCount"></span></div>
+      <ul class="lib-list" id="libList"></ul>
+    </div>
+    <div class="side-block grow">
+      <div class="side-head">大纲</div>
+      <ul class="outline" id="outline"></ul>
+    </div>
+    <div class="side-foot">
+      <span id="metaLine">等待导入</span>
+    </div>
+  </aside>
+
+  <section class="reader" id="reader">
+    <div class="empty" id="empty">
+      <div class="empty-card">
+        <div class="empty-icon">📄</div>
+        <h1>拖一篇英文论文进来</h1>
+        <p class="muted">自动拆成四条学习线：词汇 · 词伙 · 句型 · 篇章逻辑，并生成可交给 AI 的风格复刻素材。</p>
+        <label class="drop" id="drop">
+          <input type="file" id="fileInput" accept="application/pdf" hidden>
+          <strong>点击选择 PDF</strong>
+          <span>或把文件拖到这个窗口 · 支持多篇</span>
+        </label>
+        <div class="empty-tips">
+          <span>🔊 美式发音</span><span>🧩 句型骨架</span><span>🗺 逻辑地图</span><span>✍️ 风格仿写</span>
+        </div>
+      </div>
+    </div>
+    <article class="paper" id="paper" hidden></article>
+  </section>
+
+  <aside class="inspector" id="inspector">
+    <div class="sentence-dock" id="sentenceDock" hidden>
+      <div class="dock-text" id="dockText"></div>
+      <div class="dock-actions">
+        <button class="mini" id="dockSpeak">🔊 朗读</button>
+        <button class="mini" id="dockCopy">复制</button>
+        <button class="mini" id="dockClose">✕</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="vocab">词汇</button>
+      <button class="tab" data-tab="chunks">词伙</button>
+      <button class="tab" data-tab="patterns">句型</button>
+      <button class="tab" data-tab="structure">结构</button>
+      <button class="tab" data-tab="style">风格</button>
+      <button class="tab" data-tab="export">导出</button>
+    </nav>
+    <div class="panels" id="panels">
+      <div class="panel active" data-panel="vocab"></div>
+      <div class="panel" data-panel="chunks"></div>
+      <div class="panel" data-panel="patterns"></div>
+      <div class="panel" data-panel="structure"></div>
+      <div class="panel" data-panel="style"></div>
+      <div class="panel" data-panel="export"></div>
+    </div>
+  </aside>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-box">
+    <div class="spinner"></div>
+    <div id="overlayText">正在解析 PDF…</div>
+    <div class="muted small">长论文需要几秒钟</div>
+  </div>
+</div>
+
+<div class="popover" id="popover" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

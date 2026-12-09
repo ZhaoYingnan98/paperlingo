@@ -1,0 +1,30 @@
+# local study data (papers you imported, Eudic token)
+library/
+config.json
+
+# runtime artifacts
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+
+# build inputs and packaged releases
+_raw/
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Chinese gloss data is built locally, not committed
+data/dict.json.gz
+
+
+# local browser profile created by the launcher
+browser-profile/
+
+
+# research outputs
+research/out/
